@@ -1,0 +1,13 @@
+# Local AI Launcher
+
+Open the Local AI Launcher shortcut on the Windows desktop. Choose a project and a coding CLI. Select cached Ollama weights, an existing GGUF, or a public Hugging Face GGUF repository. In Hugging Face, enter the model repo ID, list the files and pick the quantization. The downloader pins the repository revision, resumes partial files when the host supports Range, and automatically gets all shards of a selected split model.
+
+Start / Load creates an authenticated, loopback-only OpenAI-compatible endpoint (default: http://127.0.0.1:8787/v1, model alias local-coder). It does not start or talk to an Ollama or LM Studio service. The installed upstream llama.cpp runtime is preferred; when absent this launcher can reuse the matching installed LM Studio CUDA binaries directly. The UI is separate and may close while the server stays running. Stop / Unload frees the launcher's own process.
+
+For this machine, start at 4096 or 8192 context. Both RTX 3090s mode excludes the RTX 4070; it cannot prevent some other app from taking VRAM. Long context and tool reliability are not implied by a health check. Select CPU only for diagnosis, not as a recommended setting for large weights.
+
+Qwen Code uses a per-process local endpoint and default approval mode. OpenCode 2 uses the launcher's separate configuration folder with a private CLI server. Verify /models shows Launcher Local/local-coder before using it; existing project settings may override its defaults. Gemini CLI, Claude Code, Codex CLI and manually browsed CLIs launch with their own configuration; the launcher does not silently route them locally or install unknown binaries. Find / Install lists its known publisher sources and requires confirmation for package installation. Browse CLI can launch a separately installed executable you selected.
+
+Do not share server-*.args: it contains the per-run API key. For applications other than the integrated CLIs, use Copy URL and Copy key for the current endpoint and bearer token. The launcher does not expose the service on the network.
+
+No Qwen history, user CLI settings, model cache, existing shortcuts, or Git repository is modified. After migration testing, Ollama can stay installed for rollback. Ollama model tags without compatible local GGUF weights are not automatically reproducible from Hugging Face; names, templates, revisions, and quantizations can differ.

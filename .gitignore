@@ -1,0 +1,7 @@
+﻿server-*.args
+owned-server.json
+*.log
+runtime/
+runtime-staging/
+downloads/
+__pycache__/
